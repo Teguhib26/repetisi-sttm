@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repetisi - Semoga Tuhan Tak Mengampunimu (2026)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.4; /* Lebih rapat */
+        }
+
+        /* Loading Animation */
+        #loader {
+            position: fixed;
+            height: 100vh;
+            width: 100vw;
+            background: black;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Syncopate', sans-serif;
+            letter-spacing: 5px;
+        }
+
+        /* Futuristic Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        /* Navigation - Dibuat lebih tipis */
+        nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1rem;
+        }
+
+        /* Hero Section - Padding dikurangi agar elemen berdekatan */
+        section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px 40px 20px; /* Padding atas & bawah dikurangi */
+            text-align: center;
+        }
+
+        .album-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 20px; /* Jarak ke teks dikurangi */
+            box-shadow: 0 0 40px rgba(255,255,255,0.08);
+            transition: transform 0.5s ease;
+        }
+
+        .album-container:hover {
+            transform: scale(1.02);
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            margin-bottom: 8px; /* Jarak antar teks sangat rapat */
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            max-width: 900px;
+        }
+
+        .band-name {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px; /* Jarak dikurangi */
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        /* Spotify Button */
+        .btn-spotify {
+            background: white;
+            color: black;
+            padding: 12px 30px;
+            border-radius: 4px; /* Lebih kotak/futuristik */
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-spotify:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        /* Carousel - Margin dikecilkan */
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(255,255,255,0.03);
+            padding: 15px 0;
+            margin: 20px 0; /* Jarak antar section dikecilkan */
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .carousel-track {
+            display: flex;
+            white-space: nowrap;
+            animation: scroll 15s linear infinite;
+        }
+
+        .carousel-track span {
+            font-size: 1.5rem;
+            margin: 0 30px;
+            filter: grayscale(1);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Meaning Section - Padding dikurangi */
+        #meaning {
+            padding-top: 20px;
+            padding-bottom: 60px;
+        }
+
+        .meaning-content {
+            max-width: 700px;
+            text-align: left;
+            padding: 30px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .meaning-content h2 {
+            font-family: 'Syncopate', sans-serif;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .meaning-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .meaning-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .album-container {
+                width: 260px;
+                height: 260px;
+            }
+            nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">REPETISI 2026</div>
+
+    <div class="grid-bg"></div>
+
+    <nav>
+        <div class="logo">REPETISI</div>
+        <div class="year">2026</div>
+    </nav>
+
+    <section id="hero">
+        <!-- Cover Album yang Anda berikan -->
+        <div class="album-container">
+            <img src="https://api.screenshotmachine.com/?key=ca748c&url=https://files.catbox.moe/p9rbe5.jpg&dimension=1024x1024" alt="Album Cover Repetisi" class="album-cover">
+        </div>
+        
+        <div class="hero-text">
+            <p class="band-name">Repetisi</p>
+            <h1>Semoga Tuhan Tak Mengampunimu</h1>
+            <div style="margin-top: 15px;">
+                <a href="#" class="btn-spotify">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm5.508 17.302c-.223.367-.703.484-1.07.261-2.986-1.825-6.746-2.238-11.173-1.227-.418.096-.838-.17-.933-.588-.096-.418.17-.838.588-.933 4.848-1.107 9.003-.633 12.325 1.398.368.223.485.703.263 1.069zm1.47-3.253c-.28.455-.878.604-1.333.325-3.417-2.1-8.627-2.71-12.668-1.482-.512.155-1.053-.135-1.21-.647-.156-.512.135-1.053.647-1.21 4.62-1.402 10.37-.714 14.24 1.666.455.28.604.878.324 1.333zm.126-3.39c-4.095-2.433-10.85-2.66-14.743-1.478-.627.19-1.285-.164-1.475-.79-.19-.627.164-1.285.79-1.475 4.473-1.358 11.942-1.09 16.66 1.708.56.332.746 1.054.413 1.614-.333.56-1.055.746-1.615.413z"/></svg>
+                    Listen Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span>
+            <span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span>
+            <span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span>
+            <span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span>
+            <!-- Duplicate for loop -->
+            <span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span>
+            <span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span><span>🙆‍♀️</span>
+        </div>
+    </div>
+
+    <section id="meaning">
+        <div class="meaning-content">
+            <h2>ABOUT THE SONG</h2>
+            <p>
+                Lagu ini ditulis sebagai ungkapan emosi, kekecewaan, dan perlawanan terhadap pelaku pengancaman atau kekerasan seksual, terkhususnya kepada kaum perempuan.
+            </p>
+            <p>
+                Harapan untuk tetap bangkit dari keterpurukan. Bahwa para bajingan di luar sana kelak akan mendapatkan balasan yang setimpal atas apa yang mereka hancurkan.
+            </p>
+            <p style="border-left: 2px solid white; padding-left: 15px; color: white;">
+                Jadilah penyemangat bagi mereka yang pernah mengalami hal serupa untuk tetap kuat menjalani hidup.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 REPETISI. MONOCHROME ERA.
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            gsap.to("#loader", {
+                opacity: 0,
+                duration: 0.5,
+                onComplete: () => {
+                    document.getElementById("loader").style.display = "none";
+                }
+            });
+
+            gsap.from(".album-container", { y: 20, opacity: 0, duration: 1 });
+            gsap.from(".hero-text", { y: 20, opacity: 0, duration: 1, delay: 0.3 });
+        });
+    </script>
+</body>
+</html>
